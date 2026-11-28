@@ -105,24 +105,6 @@ export class LeavesService {
     });
   }
 
-  /** Creates an auto-approved unpaid leave for a single day, used by the nightly auto-leave job. */
-  createSystemLeave(userId: string, date: string, reason: string): Promise<LeaveRequest> {
-    return this.prisma.leaveRequest.create({
-      data: {
-        userId,
-        type: LeaveType.unpaid,
-        status: LeaveStatus.approved,
-        startDate: date,
-        endDate: date,
-        days: 1,
-        reason,
-        isSystemGenerated: true,
-        reviewedBy: null,
-        reviewedAt: null,
-      },
-    });
-  }
-
   /** Approved leave days for a user within an inclusive date range, grouped by final type. */
   async takenSummary(
     userId: string,

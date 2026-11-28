@@ -1,14 +1,13 @@
 import { Module } from '@nestjs/common';
-import { UsersModule } from '../users/users.module';
 import { AttendanceModule } from '../attendance/attendance.module';
-import { LeavesModule } from '../leaves/leaves.module';
 import { AutoCheckoutJob } from './auto-checkout.job';
-import { AutoLeaveJob } from './auto-leave.job';
-import { ScheduledTasksController } from './scheduled-tasks.controller';
 
+/**
+ * Nightly attendance housekeeping. There is deliberately no job that creates leave: a working day with no
+ * check-in and no approved leave simply shows as "absent". Leave exists only when a person asks for it.
+ */
 @Module({
-  imports: [UsersModule, AttendanceModule, LeavesModule],
-  controllers: [ScheduledTasksController],
-  providers: [AutoLeaveJob, AutoCheckoutJob],
+  imports: [AttendanceModule],
+  providers: [AutoCheckoutJob],
 })
 export class ScheduledTasksModule {}

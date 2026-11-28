@@ -421,14 +421,6 @@ export class AttendanceService {
     });
   }
 
-  /** True iff the user has a completed (checked-in AND checked-out) record for that date. */
-  async hasCompleteAttendance(userId: string, date: string): Promise<boolean> {
-    const count = await this.prisma.attendanceRecord.count({
-      where: { userId, date, checkInAt: { not: null }, checkOutAt: { not: null } },
-    });
-    return count > 0;
-  }
-
   // ==========================================================================
   // Super admin: summary, cross-employee table, employee detail, analytics
   // ==========================================================================
