@@ -15,7 +15,7 @@ Workspace alerts for everyone. Browser alerts are delivered by Firebase Cloud Me
 
 Not announced: check-out, meetings, leave requests that are only applied for or are rejected, and work-log updates. The person who acted is never notified about their own action, and the same person repeating the same action within a minute is announced once.
 
-"Expected to work today" follows the same rules the nightly auto-leave job uses: the person's working days (flexible employees: Monday to Friday), the second-Saturday setting, department holidays, and approved leave. Times use `APP_TIMEZONE` (default Asia/Kolkata).
+"Expected to work today" means: the person's working days (flexible employees: Monday to Friday), the second-Saturday setting, department holidays, and approved leave. Times use `APP_TIMEZONE` (default Asia/Kolkata).
 
 ## How browser alerts work
 Each person opens the bell and switches on "Desktop alerts on this device". The browser asks permission once and Firebase gives that browser a private token. The server sends alerts to those tokens through Firebase, so they arrive even when the site is closed.

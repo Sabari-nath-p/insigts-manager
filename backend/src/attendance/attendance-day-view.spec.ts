@@ -44,6 +44,13 @@ describe('attendance day view: worked time of a record that was never checked ou
     expect(v.workedMinutes).toBe(4 * 60);
   });
 
+  it('a past working day with no check-in and no leave is "absent"; it is only "on leave" when a leave exists', () => {
+    const day = (isOnLeave: boolean) =>
+      buildAttendanceDayView({ userId: 'u1', date: '2026-11-05', today: '2026-11-12', record: null, isHoliday: false, isOnLeave, isWorkingDay: true })!;
+    expect(day(false).status).toBe(AttendanceStatus.absent);
+    expect(day(true).status).toBe(AttendanceStatus.on_leave);
+  });
+
   it('a finished day shows the saved worked time', () => {
     const done = record({ checkOutAt: new Date('2026-11-12T09:00:00Z'), workedMinutes: 270, status: AttendanceStatus.present });
     expect(view('2026-11-12', done)!.workedMinutes).toBe(270);

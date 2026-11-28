@@ -18,8 +18,8 @@ const FLEXIBLE_DAYS: WeekDay[] = [WeekDay.MON, WeekDay.TUE, WeekDay.WED, WeekDay
 
 /**
  * 10:00 every day: tells everyone who is expected to work today and has not started yet to
- * check in. Follows the same rules as the nightly auto-leave job for who is "expected":
- * working days, second-Saturday setting, holidays for their department, and approved leave.
+ * check in. Who is "expected": their working days, the second-Saturday setting, holidays
+ * for their department, and approved leave.
  */
 @Injectable()
 export class LoginReminderJob implements OnModuleInit {
